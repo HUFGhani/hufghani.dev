@@ -27,8 +27,8 @@
 </script>
 
 <header class="flex w-full items-center justify-between border-b border-base-content/10 py-6">
-	<a href="/" aria-label="hufghani.dev home" class="text-sm font-semibold tracking-tight text-base-content transition-colors hover:opacity-75">
-		hufghani<span class="text-primary">.</span>dev
+	<a href="/" aria-label="hufghani.dev home" class="site-wordmark" title="Hamza U. F. Ghani">
+		<span aria-hidden="true">Hamza U. F. Ghani</span>
 	</a>
 
 	<nav aria-label="Main navigation" class="flex items-center gap-4 text-sm text-base-content/70 sm:gap-7">
