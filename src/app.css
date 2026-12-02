@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Dr+Sugiyama&display=swap');
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
@@ -83,3 +84,35 @@ button:focus-visible {
 	--tw-prose-quotes: var(--muted);
 }
 
+
+
+.site-wordmark {
+	display: inline-flex;
+	align-items: center;
+	font-family: 'Dr Sugiyama', cursive;
+	font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: nowrap;
+	background: linear-gradient(105deg, #8b2be2 0%, #c04caa 38%, #f08b54 68%, #ffb52e 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	transition: opacity 180ms ease;
+}
+
+.site-wordmark:hover {
+	opacity: 0.82;
+}
+
+.site-wordmark:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 5px;
+	border-radius: 2px;
+}
+
+@media (max-width: 480px) {
+	.site-wordmark {
+		font-size: 1.7rem;
+	}
+}
