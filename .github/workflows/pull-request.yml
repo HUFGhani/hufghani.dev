@@ -78,9 +78,18 @@ jobs:
           exit 1
       - name: Run Pa11y WCAG 2.0 AA checks
         run: |
-          pa11y --chrome-launch-config '{"args":["--no-sandbox"]}' --standard WCAG2AA --reporter cli http://127.0.0.1:4173/
-          pa11y --chrome-launch-config '{"args":["--no-sandbox"]}' --standard WCAG2AA --reporter cli http://127.0.0.1:4173/experience/
-          pa11y --chrome-launch-config '{"args":["--no-sandbox"]}' --standard WCAG2AA --reporter cli http://127.0.0.1:4173/project/
+          cat > pa11y.json <<'EOF'
+          {
+            "standard": "WCAG2AA",
+            "reporter": "cli",
+            "chromeLaunchConfig": {
+              "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+            }
+          }
+          EOF
+          pa11y http://127.0.0.1:4173/ --config ./pa11y.json
+          pa11y http://127.0.0.1:4173/experience/ --config ./pa11y.json
+          pa11y http://127.0.0.1:4173/project/ --config ./pa11y.json
       - name: Upload Playwright diagnostics
         if: always()
         uses: actions/upload-artifact@v4.6.2
