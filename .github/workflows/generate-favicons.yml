@@ -1,0 +1,44 @@
+name: Generate favicon assets
+
+on:
+  push:
+    branches:
+      - feature/minimal-portfolio-redesign
+    paths:
+      - scripts/generate-favicons.py
+      - .github/workflows/generate-favicons.yml
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/minimal-portfolio-redesign
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image and font tooling
+        run: python -m pip install --upgrade pillow fonttools brotli
+
+      - name: Generate favicon formats
+        run: python scripts/generate-favicons.py
+
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/favicon-16x16.png static/favicon-32x32.png static/favicon.ico static/apple-touch-icon.png static/android-chrome-192x192.png static/android-chrome-512x512.png
+          if git diff --cached --quiet; then
+            echo "Favicon assets are already up to date."
+            exit 0
+          fi
+          git commit -m "chore: generate Dr Sugiyama favicon assets"
+          git push origin HEAD:feature/minimal-portfolio-redesign
