@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="mark" x1="9" y1="8" x2="56" y2="57" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#60A5FA"/>
-      <stop offset="1" stop-color="#A78BFA"/>
+    <linearGradient id="logo" x1="9" y1="9" x2="56" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b2be2"/>
+      <stop offset=".38" stop-color="#c04caa"/>
+      <stop offset=".68" stop-color="#f08b54"/>
+      <stop offset="1" stop-color="#ffb52e"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(45 44 -40 41 10 8)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#263B67"/>
-      <stop offset="1" stop-color="#10111B"/>
+    <radialGradient id="background" cx="0" cy="0" r="1" gradientTransform="matrix(48 48 -44 44 8 6)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25202d"/>
+      <stop offset="1" stop-color="#0d0f12"/>
     </radialGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#glow)"/>
-  <rect x="1" y="1" width="62" height="62" rx="16" stroke="#343B58" stroke-width="1.5"/>
-  <path d="M16 17V47M16 32H35M35 17V47" stroke="url(#mark)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M50 23.5C47.8 19.4 44.1 17 39.8 17C32.6 17 27.5 23.1 27.5 32S32.6 47 39.8 47C46.1 47 50 42.5 50 36.1H40.5" stroke="url(#mark)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#background)"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" stroke="#ffffff" stroke-opacity=".13" stroke-width="1.5"/>
+  <path d="M15 17V47M15 32H34M34 17V47" stroke="url(#logo)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 23.5C47.8 19.4 44.1 17 39.8 17C32.6 17 27.5 23.1 27.5 32S32.6 47 39.8 47C46.1 47 50 42.5 50 36.1H40.5" stroke="url(#logo)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
