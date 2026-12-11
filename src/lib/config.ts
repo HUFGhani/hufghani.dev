@@ -1,6 +1,6 @@
 export const WEBSITE = 'hufghani.dev';
 
-export const AUTHORNAME = 'Hamza U. F. Ghani';
+export const AUTHORNAME = 'Hamza Ghani';
 
 export const SHROTAUTHORNAME = `Hamza Ghani`;
 
