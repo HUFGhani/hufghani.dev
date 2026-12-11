@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import url('https://fonts.googleapis.com/css2?family=Dr+Sugiyama&display=swap');
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
