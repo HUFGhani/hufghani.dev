@@ -22,7 +22,7 @@ describe('<Footer/>', () => {
 		const { getByTestId } = renderFooter();
 		const currentYear = new Date().getFullYear();
 		expect(getByTestId('copyRight-year').textContent).toContain(
-			`© 2017 - ${currentYear}, All right reserved Hamza U. F. Ghani`
+			`© 2017 - ${currentYear}, All right reserved Hamza Ghani`
 		);
 	});
 
