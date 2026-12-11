@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="logo" x1="9" y1="9" x2="56" y2="55" gradientUnits="userSpaceOnUse">
+    <linearGradient id="logo" x1="8" y1="9" x2="57" y2="55" gradientUnits="userSpaceOnUse">
       <stop stop-color="#8b2be2"/>
       <stop offset=".38" stop-color="#c04caa"/>
       <stop offset=".68" stop-color="#f08b54"/>
@@ -13,6 +13,8 @@
   </defs>
   <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#background)"/>
   <rect x="1" y="1" width="62" height="62" rx="16" stroke="#ffffff" stroke-opacity=".13" stroke-width="1.5"/>
-  <path d="M15 17V47M15 32H34M34 17V47" stroke="url(#logo)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M50 23.5C47.8 19.4 44.1 17 39.8 17C32.6 17 27.5 23.1 27.5 32S32.6 47 39.8 47C46.1 47 50 42.5 50 36.1H40.5" stroke="url(#logo)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- H -->
+  <path d="M13 17V47M29 17V47M13 32H29" stroke="url(#logo)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- G, deliberately separated from the H -->
+  <path d="M54 23.5C51.8 19.4 48.7 17 44.8 17C37.8 17 33.5 23.1 33.5 32S37.8 47 44.8 47C50.8 47 54 42.5 54 36.1H45.5" stroke="url(#logo)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
