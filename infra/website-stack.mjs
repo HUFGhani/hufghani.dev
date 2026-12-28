@@ -32,9 +32,13 @@ export class WebsiteStack extends Stack {
 
 		const bucket = new aws_s3.Bucket(this, 'Bucket');
 
+		// Build output under these paths is fingerprinted, so it can be cached
+		// for a year without risking stale application code after deployments.
 		const staticBehavior = {
 			viewerProtocolPolicy: aws_cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
 			originRequestPolicy: aws_cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+			cachePolicy: aws_cloudfront.CachePolicy.CACHING_OPTIMIZED,
+			compress: true,
 			origin: new aws_cloudfront_origins.S3Origin(bucket),
 			functionAssociations: [
 				{
@@ -65,7 +69,11 @@ export class WebsiteStack extends Stack {
 			},
 			httpVersion: aws_cloudfront.HttpVersion.HTTP2_AND_3,
 			additionalBehaviors: {
-				[`/${appDir}/*`]: staticBehavior
+				[`/${appDir}/*`]: staticBehavior,
+				'/assets/*': staticBehavior,
+				'/chunks/*': staticBehavior,
+				'/entry/*': staticBehavior,
+				'/nodes/*': staticBehavior
 			}
 		});
 
