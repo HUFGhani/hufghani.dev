@@ -59,9 +59,8 @@ export class WebsiteStack extends Stack {
 				resources: [this.formatArn({ service: 'cloudformation', resource: 'stack', resourceName: `${this.stackName}/*` })]
 			}));
 			new aws_scheduler.Schedule(this, 'PreviewExpirySchedule', {
-				schedule: aws_scheduler.ScheduleExpression.at(expiresAt), timeZone: aws_scheduler.TimeZone.UTC,
-				flexibleTimeWindow: aws_scheduler.TimeWindow.off(),
-				actionAfterCompletion: aws_scheduler.ActionAfterCompletion.DELETE,
+				schedule: aws_scheduler.ScheduleExpression.at(expiresAt, aws_scheduler.TimeZone.UTC),
+				timeWindow: aws_scheduler.TimeWindow.off(),
 				target: new aws_scheduler_targets.LambdaInvoke(cleanup),
 				description: `Delete preview environment for PR #${props.previewPullRequest}`
 			});
