@@ -32,12 +32,24 @@ export class WebsiteStack extends Stack {
 
 		const bucket = new aws_s3.Bucket(this, 'Bucket');
 
-		// Build output under these paths is fingerprinted, so it can be cached
-		// for a year without risking stale application code after deployments.
+		// These build-output paths contain fingerprinted filenames. A one-year
+		// immutable cache is safe because changed content receives a new URL.
+		const fingerprintedAssetsCachePolicy = new aws_cloudfront.CachePolicy(
+			this,
+			'FingerprintedAssetsCachePolicy',
+			{
+				minTtl: Duration.days(365),
+				defaultTtl: Duration.days(365),
+				maxTtl: Duration.days(365),
+				enableAcceptEncodingGzip: true,
+				enableAcceptEncodingBrotli: true
+			}
+		);
+
 		const staticBehavior = {
 			viewerProtocolPolicy: aws_cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
 			originRequestPolicy: aws_cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
-			cachePolicy: aws_cloudfront.CachePolicy.CACHING_OPTIMIZED,
+			cachePolicy: fingerprintedAssetsCachePolicy,
 			compress: true,
 			origin: new aws_cloudfront_origins.S3Origin(bucket),
 			functionAssociations: [
