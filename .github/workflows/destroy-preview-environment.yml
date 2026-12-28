@@ -1,0 +1,38 @@
+name: Destroy temporary preview environment
+
+on:
+  workflow_dispatch:
+    inputs:
+      stack_name:
+        description: Exact preview CloudFormation stack name
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  destroy-preview:
+    name: Delete temporary preview stack
+    runs-on: ubuntu-latest
+    environment: preview
+    steps:
+      - name: Validate stack name
+        shell: bash
+        env:
+          STACK_NAME: ${{ inputs.stack_name }}
+        run: |
+          if [[ ! "$STACK_NAME" =~ ^hufghani-preview-pr-[0-9]+-[0-9]+$ ]]; then
+            echo "Stack name must match hufghani-preview-pr-<PR>-<run-id>."
+            exit 1
+          fi
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      - name: Request stack deletion
+        env:
+          STACK_NAME: ${{ inputs.stack_name }}
+        run: aws cloudformation delete-stack --stack-name "$STACK_NAME"
