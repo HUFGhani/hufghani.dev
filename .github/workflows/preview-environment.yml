@@ -61,7 +61,7 @@ jobs:
         id: expiry
         shell: bash
         run: |
-          expires_at="$(date -u -d "+${{ inputs.lifetime_minutes }} minutes" +'%Y-%m-%dT%H:%M:%S')"
+          expires_at="$(date -u -d "+${{ inputs.lifetime_minutes }} minutes" +'%Y-%m-%dT%H:%M:%SZ')"
           echo "expires_at=$expires_at" >> "$GITHUB_OUTPUT"
       - name: Synthesize isolated preview stack
         env:
