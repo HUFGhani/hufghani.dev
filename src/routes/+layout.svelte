@@ -7,18 +7,6 @@
 	import '../app.css';
 
 	let { children } = $props();
-
-	function pageTransition(_node: Element, { duration = 280 }: { duration?: number } = {}) {
-		const reduceMotion =
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-		return {
-			duration: reduceMotion ? 0 : duration,
-			css: (t: number) =>
-				`opacity: ${t}; transform: translate3d(0, ${(1 - t) * 10}px, 0);`
-		};
-	}
 </script>
 
 <FeatureFlagsProvider flags={FeatureFlagsList}>
@@ -27,9 +15,7 @@
 		<NavBar />
 		<main id="main-content" tabindex="-1" class="w-full flex-1 pb-24 pt-12 sm:pt-16 lg:pt-20">
 			{#key page.url.pathname}
-				<div transition:pageTransition={{ duration: 280 }}>
-					{@render children()}
-				</div>
+				{@render children()}
 			{/key}
 		</main>
 		<Footer />
